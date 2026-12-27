@@ -3650,7 +3650,8 @@
     // ---------- Vorbereitete Restaurants (werden einmalig von einem Admin-Gerät eingetragen) ----------
     const SEED_RESTAURANTS = [
         { key: "pizzeria-milano-v1", name: "Pizzeria Milano", phone: "07672 92634", pages: [1, 2, 3, 4, 5].map(n => `menus/pizzeria-milano/${n}.jpg`) },
-        { key: "wok-und-box-v1", name: "Wok & Box", phone: "", pages: [1, 2, 3, 4].map(n => `menus/wok-und-box/${n}.jpg`) }
+        { key: "wok-und-box-v1", name: "Wok & Box", phone: "", pages: [1, 2, 3, 4].map(n => `menus/wok-und-box/${n}.jpg`) },
+        { key: "pizzeria-torino-v1", name: "Pizzeria Torino", phone: "07672 20095", pages: ["menus/pizzeria-torino/1.jpg"] }
     ];
     const runSeeds = async () => {
         if (!isGlobalAdmin) return;
