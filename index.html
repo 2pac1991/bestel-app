@@ -540,7 +540,15 @@
         .menu-link-btn b { display: block; font-weight: 600; font-size: 17px; }
         .menu-link-btn small { color: var(--label-3); font-size: 14px; }
         .menu-link-btn .chev { margin-left: auto; color: var(--label-4); }
-        .call-btn { margin-bottom: 16px; text-decoration: none; }
+        .call-row { display: flex; align-items: stretch; gap: 10px; margin-bottom: 16px; }
+        .call-btn { flex: 1; min-width: 0; margin: 0; text-decoration: none; }
+        .call-wa { flex: 0 0 54px; width: 54px; padding: 0; }
+        .loc-row { display: flex; align-items: stretch; gap: 8px; margin-bottom: 14px; }
+        .loc-row input { flex: 1; min-width: 0; margin: 0; }
+        .loc-btn { flex: 0 0 52px; width: 52px; min-height: 0; padding: 0; margin: 0; display: grid; place-items: center; }
+        .loc-btn svg { width: 22px; height: 22px; }
+        .loc-btn.busy svg { animation: locPulse .8s ease-in-out infinite alternate; }
+        @keyframes locPulse { to { opacity: .25; } }
         .menu-meta { display: block; color: var(--label-3); font-size: 14px; }
         #menuPages { display: flex; flex-direction: column; gap: 10px; }
         #menuPages .pg { overflow-x: auto; border-radius: var(--r-lg); background: #fff; flex-shrink: 0; }
@@ -1299,6 +1307,11 @@
                         <select id="gate"><option>Nord-Tor</option><option>Haupt-Tor</option></select>
                     </div>
                 </div>
+                <span class="label">Standort</span>
+                <div class="loc-row">
+                    <input id="location" type="text" value="Lenzing AG" placeholder="z. B. Lenzing AG" autocomplete="off">
+                    <button class="btn loc-btn" type="button" data-loc-for="location" aria-label="Aktuellen Standort verwenden" title="Aktuellen Standort verwenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+                </div>
                 <span class="label">Kammerl</span>
                 <select id="chamber"><option>Spinnereikammerl</option><option>NB-Kammerl</option></select>
                 <button id="startBtn" class="btn primary" type="button">Bestellung starten</button>
@@ -1312,7 +1325,7 @@
                 <div class="lh-top">
                     <div class="lh-main admin-editable" id="editResArea">
                         <span class="lh-res" id="disp-res">---</span>
-                        <span class="lh-meta">Lieferung <span id="disp-time">---</span> · <span id="disp-cham-live">---</span></span>
+                        <span class="lh-meta">Lieferung <span id="disp-time">---</span> · <span id="disp-cham-live">---</span><span id="disp-loc"></span></span>
                     </div>
                     <div class="lh-timer admin-editable" id="editDeadlineArea">
                         <span class="lh-count" id="disp-countdown"></span>
@@ -1361,10 +1374,13 @@
                 <div class="sum-meta" id="sum-meta">Zeit | Kammerl</div>
             </div>
 
-            <a id="callBtn" class="btn primary call-btn" hidden>
+            <div id="callRow" class="call-row" hidden>
+            <a id="callBtn" class="btn primary call-btn">
                 <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
                 <span id="callBtnText">Restaurant anrufen</span>
             </a>
+            <button id="callWaBtn" class="wa-btn call-wa" type="button" aria-label="Bestellung per WhatsApp an das Restaurant senden" title="Per WhatsApp senden"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.45 0 .08 5.36.08 11.97c0 2.11.55 4.18 1.6 5.98L0 24l6.15-1.61a11.83 11.83 0 0 0 5.9 1.57h.01c6.6 0 11.97-5.36 11.97-11.97 0-3.2-1.25-6.2-3.51-8.47z"/></svg></button>
+            </div>
             <div class="order-container-box" style="display: block;">
                 <div class="box-title-sub" id="sumBoxTitle">Gesamtliste für den Lieferanten</div>
                 <ul id="list-summary"></ul>
@@ -1538,6 +1554,11 @@
         <div class="field-grid">
             <div><span class="label">Lieferung um</span><input id="reTime" type="time"></div>
             <div><span class="label">Tor</span><select id="reGate"><option>Nord-Tor</option><option>Haupt-Tor</option></select></div>
+        </div>
+        <span class="label">Standort</span>
+        <div class="loc-row">
+            <input id="reLocation" type="text" value="Lenzing AG" placeholder="z. B. Lenzing AG" autocomplete="off">
+            <button class="btn loc-btn" type="button" data-loc-for="reLocation" aria-label="Aktuellen Standort verwenden" title="Aktuellen Standort verwenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
         </div>
         <span class="label">Kammerl</span>
         <select id="reChamber"><option>Spinnereikammerl</option><option>NB-Kammerl</option></select>
@@ -2213,11 +2234,12 @@
             if (d.test) document.getElementById("disp-res").insertAdjacentHTML("beforeend", `<span class="test-tag">🧪 TEST</span>`);
             document.getElementById("disp-time").innerText = (d.time || "---") + " Uhr";
             document.getElementById("disp-cham-live").innerText = d.chamber || "---";
+            document.getElementById("disp-loc").innerText = d.location ? ` · ${d.location}` : "";
         } else {
             switchView('summary');
             document.getElementById("sum-res").innerText = d.restaurant || "---";
             if (d.test) document.getElementById("sum-res").insertAdjacentHTML("beforeend", `<span class="test-tag">🧪 TEST</span>`);
-            document.getElementById("sum-meta").innerText = `${d.time || '---'} Uhr | ${d.chamber || '---'} | ${d.gate || '---'}`;
+            document.getElementById("sum-meta").innerText = `${d.time || '---'} Uhr | ${d.chamber || '---'} | ${d.gate || '---'}${d.location ? ` | ${d.location}` : ''}`;
         }
 
         // Löschen-Buttons hängen vom Status ab, darum die Liste bei Änderungen neu zeichnen
@@ -2311,6 +2333,48 @@
 
     document.querySelectorAll(".admin-login-btn").forEach(b => b.onclick = () => isAdmin());
 
+    // --- STANDORT: Text und (nur wenn per GPS ermittelt) Koordinaten für den Karten-Link ---
+    const setLocation = (id, text, geo) => {
+        const inp = document.getElementById(id);
+        inp.value = text;
+        inp.dataset.geo = geo || "";
+    };
+    const readLocation = (id) => {
+        const inp = document.getElementById(id);
+        const text = inp.value.trim();
+        return { location: text, locationGeo: (text && inp.dataset.geo) || null };
+    };
+    const mapsUrl = (s) => s.locationGeo ? `https://maps.google.com/?q=${s.locationGeo}` : "";
+    // Adresse zu den Koordinaten (OpenStreetMap); klappt das nicht, bleiben die Koordinaten stehen
+    const addressOf = async (lat, lon) => {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 6000);
+        try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=de&lat=${lat}&lon=${lon}`, { signal: ctrl.signal });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            const d = await res.json(), a = d.address || {};
+            const street = [a.road || a.hamlet || a.isolated_dwelling, a.house_number].filter(Boolean).join(" ");
+            const town = [a.postcode, a.city || a.town || a.village || a.municipality].filter(Boolean).join(" ");
+            return [d.name && d.name !== a.road ? d.name : "", street, town].filter((x, i, l) => x && l.indexOf(x) === i).join(", ");
+        } catch { return ""; } finally { clearTimeout(timer); }
+    };
+    document.querySelectorAll("[data-loc-for]").forEach(btn => {
+        const id = btn.dataset.locFor;
+        // Von Hand geändert: die alten Koordinaten passen nicht mehr
+        document.getElementById(id).addEventListener("input", (e) => { e.target.dataset.geo = ""; });
+        btn.onclick = async () => {
+            if (!navigator.geolocation) { showToast("Standort wird auf diesem Gerät nicht unterstützt"); return; }
+            btn.disabled = true; btn.classList.add("busy");
+            try {
+                const pos = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(ok, no, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 }));
+                const lat = pos.coords.latitude.toFixed(5), lon = pos.coords.longitude.toFixed(5);
+                setLocation(id, (await addressOf(lat, lon)) || `${lat}, ${lon}`, `${lat},${lon}`);
+            } catch (err) {
+                showToast(err && err.code === 1 ? "Standort-Zugriff ist nicht erlaubt – bitte in den Einstellungen freigeben" : "Standort konnte nicht ermittelt werden");
+            } finally { btn.disabled = false; btn.classList.remove("busy"); }
+        };
+    });
+
     document.getElementById("startBtn").onclick = () => { 
         document.getElementById("testStartHint").hidden = !isTestMode();
         document.getElementById("modalOverlay").style.display = "block"; 
@@ -2332,7 +2396,8 @@
                 restaurant: document.getElementById("restaurant").value,
                 time: document.getElementById("time").value,
                 chamber: document.getElementById("chamber").value,
-                gate: document.getElementById("gate").value
+                gate: document.getElementById("gate").value,
+                ...readLocation("location")
             });
             location.href = pageUrl(id);
         } catch (err) {
@@ -2513,9 +2578,17 @@
     };
 
     const byId = (id) => document.getElementById(id);
-    const openWa = (text) => window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    // Nummer für wa.me: international, nur Ziffern (0664 … -> 43664 …)
+    const waNumber = (phone) => {
+        const p = String(phone || "").replace(/\(0\)/g, "").replace(/[^\d+]/g, "");
+        if (p.startsWith("+")) return p.slice(1);
+        if (p.startsWith("00")) return p.slice(2);
+        return p.startsWith("0") ? "43" + p.slice(1) : p;
+    };
+    const locationLines = (s, label) => s.location ? `${label}${s.location}\n${s.locationGeo ? `🗺️ ${mapsUrl(s)}\n` : ""}` : "";
+    const openWa = (text, phone) => window.open(`https://wa.me/${waNumber(phone)}?text=${encodeURIComponent(text)}`, '_blank');
     const germanSummary = (s, items) => {
-        let m = `${seasonCfg ? seasonCfg.emoji + " " : ""}*🍽️ BESTELLUNG: ${s.restaurant || '---'}*\n🕒 Zeit: ${s.time || '---'} Uhr\n🚪 Tor: ${s.gate || '---'}\n🥡 Mahlzeiten: x${items.length}\n––––––––––––––––––\n`;
+        let m = `${seasonCfg ? seasonCfg.emoji + " " : ""}*🍽️ BESTELLUNG: ${s.restaurant || '---'}*\n🕒 Zeit: ${s.time || '---'} Uhr\n${locationLines(s, "📌 Standort: ")}🚪 Tor: ${s.gate || '---'}\n🥡 Mahlzeiten: x${items.length}\n––––––––––––––––––\n`;
         items.forEach(it => { m += `• ${it.name} (${it.user})\n`; });
         return m;
     };
@@ -2569,7 +2642,7 @@
     const chineseSummary = async (s, items) => {
         const { lines, online } = await translateZh(items.map(it => it.name));
         const gate = s.gate ? `${ZH_GATE[String(s.gate).toLowerCase()] || ""} (${s.gate})`.trim() : "---";
-        let m = `您好！我们想订餐 🙏\n*🍽️ 订单：${s.restaurant || '---'}*\n🕒 送餐时间：${s.time || '---'}\n🚪 门：${gate}\n🥡 份数：${items.length}\n––––––––––––––––––\n`;
+        let m = `您好！我们想订餐 🙏\n*🍽️ 订单：${s.restaurant || '---'}*\n🕒 送餐时间：${s.time || '---'}\n${locationLines(s, "📌 地址：")}🚪 门：${gate}\n🥡 份数：${items.length}\n––––––––––––––––––\n`;
         items.forEach((it, i) => { m += `${i + 1}. ${lines[i] || it.name}\n    (${it.name})\n`; });
         m += `––––––––––––––––––\n谢谢！`;
         return { text: m, online };
@@ -2579,7 +2652,7 @@
     const showLangChoice = () => { byId("langChoice").hidden = false; byId("langPreview").hidden = true; byId("langMeta").textContent = "In welcher Sprache?"; };
     byId("closeLangBtn").onclick = () => closeSheet("langModal");
     byId("langBackBtn").onclick = showLangChoice;
-    byId("langDeBtn").onclick = () => { if (!langCtx) return; openWa(germanSummary(langCtx.s, langCtx.items)); closeSheet("langModal"); };
+    byId("langDeBtn").onclick = () => { if (!langCtx) return; openWa(germanSummary(langCtx.s, langCtx.items), langCtx.phone); closeSheet("langModal"); };
     byId("langZhBtn").onclick = async () => {
         if (!langCtx) return;
         const ctx = langCtx;
@@ -2595,25 +2668,28 @@
             : "Online-Übersetzung nicht erreichbar – Begriffe von der Speisekarte wurden ersetzt, das Deutsche steht in Klammern dabei.";
         byId("langSendBtn").disabled = false;
     };
-    byId("langSendBtn").onclick = () => { openWa(byId("langText").value); closeSheet("langModal"); };
+    byId("langSendBtn").onclick = () => { openWa(byId("langText").value, langCtx && langCtx.phone); closeSheet("langModal"); };
 
-    document.getElementById("shareWaBtn").onclick = async () => {
+    // phone: direkt an diese Nummer, sonst wählt man den Chat in WhatsApp aus
+    const sendOrderWa = async (phone) => {
         const [sS, oS] = await Promise.all([get(ref(db, `${base}/settings`)), get(ref(db, `${base}/orders`))]);
         const s = sS.val() || {};
         const items = [];
         if (oS.exists()) oS.forEach(c => { items.push({ name: c.val().name || "", user: c.val().user || "" }); });
-        if (!askLanguage(s.restaurant)) { openWa(germanSummary(s, items)); return; }
-        langCtx = { s, items };
+        if (!askLanguage(s.restaurant)) { openWa(germanSummary(s, items), phone); return; }
+        langCtx = { s, items, phone };
         showLangChoice();
         openSheet("langModal");
     };
+    document.getElementById("shareWaBtn").onclick = () => sendOrderWa("");
+    document.getElementById("callWaBtn").onclick = () => sendOrderWa((findRest(latestSettings.restaurant) || {}).phone);
 
     document.getElementById("shareLinkBtn").onclick = async () => {
         const sSnap = await get(ref(db, `${base}/settings`));
         const s = sSnap.val() || {};
         const deadline = new Date(s.endTime || 0);
         const timeStr = s.endTime ? (deadline.getHours().toString().padStart(2, '0') + ":" + deadline.getMinutes().toString().padStart(2, '0')) : "--:--";
-        let message = `${seasonCfg ? seasonCfg.emoji + " " : ""}*🍕 BITTE HIER EINTRAGEN:*\n${shareUrl()}\n\n📍 *Restaurant:* ${s.restaurant || '---'}\n🕒 *Lieferung:* ${s.time || '---'} Uhr\n⌛ *Bestellschluss:* ${timeStr} Uhr\n📦 *Ort:* ${s.chamber || '---'}`;
+        let message = `${seasonCfg ? seasonCfg.emoji + " " : ""}*🍕 BITTE HIER EINTRAGEN:*\n${shareUrl()}\n\n📍 *Restaurant:* ${s.restaurant || '---'}\n🕒 *Lieferung:* ${s.time || '---'} Uhr\n⌛ *Bestellschluss:* ${timeStr} Uhr\n${locationLines(s, "📌 *Standort:* ")}📦 *Ort:* ${s.chamber || '---'}`;
         window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
     };
 
@@ -2641,6 +2717,7 @@
         document.getElementById("reTime").value = s.time || "";
         setSelect(document.getElementById("reGate"), s.gate);
         setSelect(document.getElementById("reChamber"), s.chamber);
+        setLocation("reLocation", s.location || "", s.locationGeo);
         syncReStatus();
         openSheet("roundEditModal");
     };
@@ -2668,7 +2745,8 @@
             restaurant: document.getElementById("reRestaurant").value.trim(),
             time: document.getElementById("reTime").value,
             gate: document.getElementById("reGate").value,
-            chamber: document.getElementById("reChamber").value
+            chamber: document.getElementById("reChamber").value,
+            ...readLocation("reLocation")
         };
         let endTime = s.endTime;
         if (dl && (!s.endTime || dl !== hhmmOf(s.endTime))) {
@@ -3101,7 +3179,7 @@
         if (hasMenu) $("menuBtnSub").textContent = `${r.name} · Stand ${fmtDate(r.menuUpdated)}`;
         $("menuBtn").onclick = () => r && openMenu(r.id);
         const phone = r && r.phone ? r.phone.replace(/[^\d+]/g, "") : "";
-        $("callBtn").hidden = !phone;
+        $("callRow").hidden = !phone;
         if (phone) { $("callBtn").href = `tel:${phone}`; $("callBtnText").textContent = `${r.name} anrufen`; }
     };
 
