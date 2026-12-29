@@ -2334,11 +2334,9 @@
     document.querySelectorAll(".admin-login-btn").forEach(b => b.onclick = () => isAdmin());
 
     // --- STANDORT: Text und (per GPS oder fix je Tor) Koordinaten für den Karten-Link ---
-    const GATE_PLACES = {
-        "Nord-Tor": { text: "Lenzing AG, Nord-Tor, 4860 Lenzing", geo: "47.9788793,13.6185857" }
-    };
     const DEFAULT_PLACE = "Lenzing AG";
-    const placeByText = (text) => Object.values(GATE_PLACES).find(p => p.text === text);
+    const GATE_GEO = { "Nord-Tor": "47.9788793,13.6185857" };
+    const GATE_OF = { location: "gate", reLocation: "reGate" };
     const setLocation = (id, text, geo) => {
         const inp = document.getElementById(id);
         inp.value = text;
@@ -2347,19 +2345,16 @@
     const readLocation = (id) => {
         const inp = document.getElementById(id);
         const text = inp.value.trim();
-        return { location: text, locationGeo: (text && (inp.dataset.geo || placeByText(text)?.geo)) || null };
+        const gateGeo = text === DEFAULT_PLACE ? GATE_GEO[document.getElementById(GATE_OF[id]).value] : "";
+        return { location: text, locationGeo: (text && (inp.dataset.geo || gateGeo)) || null };
     };
-    // Tor gewählt: passenden Standort eintragen. Tore ohne fixen Standort lassen eigene Eingaben stehen.
-    const applyGatePlace = (gateId, locId) => {
-        const place = GATE_PLACES[document.getElementById(gateId).value];
-        if (place) setLocation(locId, place.text, place.geo);
-        else if (placeByText(document.getElementById(locId).value.trim())) setLocation(locId, DEFAULT_PLACE);
-    };
-    [["gate", "location"], ["reGate", "reLocation"]].forEach(([g, l]) => {
-        document.getElementById(g).addEventListener("change", () => applyGatePlace(g, l));
+    // Tor gewählt: bei Toren mit fixer Position "Lenzing AG" eintragen, sonst eigene Eingaben stehen lassen.
+    // Die Koordinaten zum Tor ergänzt readLocation.
+    Object.entries(GATE_OF).forEach(([locId, gateId]) => {
+        document.getElementById(gateId).addEventListener("change", (e) => {
+            if (GATE_GEO[e.target.value] || document.getElementById(locId).value.trim() === DEFAULT_PLACE) setLocation(locId, DEFAULT_PLACE);
+        });
     });
-    // Nord-Tor ist vorausgewählt, daher gleich beim Öffnen eintragen
-    if (document.getElementById("location").value.trim() === DEFAULT_PLACE) applyGatePlace("gate", "location");
     const mapsUrl = (s) => s.locationGeo ? `https://maps.google.com/?q=${s.locationGeo}` : "";
     // Adresse zu den Koordinaten (OpenStreetMap); klappt das nicht, bleiben die Koordinaten stehen
     const addressOf = async (lat, lon) => {
